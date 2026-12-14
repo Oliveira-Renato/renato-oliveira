@@ -1,0 +1,757 @@
+<script setup lang="ts">
+const palette = [
+  { name: 'Paper', hex: '#F3F0E9', token: '--brand-paper', use: 'Fundo principal e conteúdo sobre ações escuras' },
+  { name: 'Ink', hex: '#191D22', token: '--brand-ink', use: 'Texto principal e conteúdo de alto destaque' },
+  { name: 'Navy', hex: '#24445B', token: '--brand-navy', use: 'Ações, links, bordas de controle e foco' },
+  { name: 'Copper', hex: '#C47750', token: '--brand-copper', use: 'Acentos editoriais pontuais' },
+  { name: 'Stone', hex: '#D8D3C9', token: '--brand-stone', use: 'Divisores e bordas sutis' },
+]
+
+const functionalColors = [
+  { name: 'Success', hex: '#527A62', token: '--status-success' },
+  { name: 'Warning', hex: '#B58A45', token: '--status-warning' },
+  { name: 'Error', hex: '#B65B53', token: '--status-error' },
+]
+
+const spacingSamples = [
+  { token: '--space-1', label: '1', value: '4 px' },
+  { token: '--space-2', label: '2', value: '8 px' },
+  { token: '--space-3', label: '3', value: '12 px' },
+  { token: '--space-4', label: '4', value: '16 px' },
+  { token: '--space-6', label: '6', value: '24 px' },
+  { token: '--space-8', label: '8', value: '32 px' },
+]
+
+useSeoMeta({
+  title: 'Design System — Renato Oliveira',
+  robots: 'noindex, nofollow',
+})
+</script>
+
+<template>
+  <main class="showcase-page">
+    <BaseContainer>
+      <header class="showcase-header">
+        <div class="showcase-header__topline">
+          <span class="showcase-label">Renato Oliveira</span>
+          <span class="showcase-label">UI reference / 01</span>
+        </div>
+        <p class="showcase-overline">Brand system</p>
+        <h1 class="showcase-title">Editorial Engineering</h1>
+        <p class="showcase-intro">
+          A visual reference for the brand palette, typography and foundational interface components.
+        </p>
+      </header>
+
+      <nav class="showcase-index" aria-label="Sections in this design system reference">
+        <a href="#brand">01 / Brand</a>
+        <a href="#type">02 / Typography</a>
+        <a href="#buttons">03 / Buttons</a>
+        <a href="#links">04 / Links</a>
+        <a href="#cards">05 / Cards</a>
+        <a href="#forms">06 / Forms</a>
+        <a href="#layout">07 / Layout</a>
+      </nav>
+
+      <section id="brand" class="showcase-section" aria-labelledby="brand-heading">
+        <div class="showcase-section__heading">
+          <p class="showcase-overline">01 / Identity</p>
+          <h2 id="brand-heading" class="showcase-section__title">Color, with purpose.</h2>
+          <p class="showcase-description">
+            Paper is the canvas, Ink carries the reading, and Navy marks interaction. Copper stays a quiet accent.
+          </p>
+        </div>
+
+        <div class="showcase-section__content">
+          <h3 class="showcase-subheading">Primary and secondary palette</h3>
+          <ul class="palette-grid">
+            <li v-for="color in palette" :key="color.name" class="palette-item">
+              <span
+                class="palette-item__swatch"
+                :style="{ backgroundColor: `var(${color.token})` }"
+                aria-hidden="true"
+              />
+              <div class="palette-item__details">
+                <div class="palette-item__name-row">
+                  <span class="palette-item__name">{{ color.name }}</span>
+                  <code>{{ color.hex }}</code>
+                </div>
+                <p>{{ color.use }}</p>
+              </div>
+            </li>
+          </ul>
+
+          <h3 class="showcase-subheading showcase-subheading--spaced">Functional colors</h3>
+          <ul class="functional-list">
+            <li v-for="color in functionalColors" :key="color.name" class="functional-item">
+              <span
+                class="functional-item__swatch"
+                :style="{ backgroundColor: `var(${color.token})` }"
+                aria-hidden="true"
+              />
+              <span class="functional-item__name">{{ color.name }}</span>
+              <code>{{ color.hex }}</code>
+            </li>
+          </ul>
+          <p class="showcase-note">
+            Status color is paired with a label; Copper, Stone and status hues are not used as small text on Paper.
+          </p>
+        </div>
+      </section>
+
+      <section id="type" class="showcase-section" aria-labelledby="type-heading">
+        <div class="showcase-section__heading">
+          <p class="showcase-overline">02 / Typography</p>
+          <h2 id="type-heading" class="showcase-section__title">Three voices. One hierarchy.</h2>
+          <p class="showcase-description">
+            Instrument Serif sets editorial emphasis, Geist keeps interfaces readable, and IBM Plex Mono labels technical detail.
+          </p>
+        </div>
+
+        <div class="showcase-section__content type-samples">
+          <div class="type-sample">
+            <p class="showcase-label">Display / Instrument Serif 400</p>
+            <p class="type-sample__display">Thoughtful by design.</p>
+          </div>
+          <div class="type-sample type-sample--hierarchy">
+            <p class="showcase-label">Heading hierarchy / Instrument Serif</p>
+            <p class="type-sample__h1">Heading one</p>
+            <p class="type-sample__h2">Heading two</p>
+            <p class="type-sample__h3">Heading three</p>
+          </div>
+          <div class="type-sample">
+            <p class="showcase-label">Body / Geist Sans 400</p>
+            <p class="type-sample__body">
+              Clear, comfortable text for longer reading. Use regular weight for paragraphs and stronger weights only when hierarchy needs them.
+            </p>
+          </div>
+          <div class="type-sample">
+            <p class="showcase-label">Secondary / Geist Sans 400</p>
+            <p class="type-sample__secondary">
+              Supporting information remains legible in Ink, with hierarchy created through size and placement rather than weak contrast.
+            </p>
+          </div>
+          <div class="type-sample">
+            <p class="showcase-label">Technical label / IBM Plex Mono 500</p>
+            <p class="type-sample__technical">BUILD STATUS&nbsp;&nbsp;·&nbsp;&nbsp;STABLE</p>
+            <p class="type-sample__metadata">Nuxt 3 / Vue 3 / TypeScript</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="buttons" class="showcase-section" aria-labelledby="buttons-heading">
+        <div class="showcase-section__heading">
+          <p class="showcase-overline">03 / Buttons</p>
+          <h2 id="buttons-heading" class="showcase-section__title">Clear actions.</h2>
+          <p class="showcase-description">
+            Primary, secondary and text buttons share one typed component. Hover and active respond to pointer input; focus is visible with the keyboard.
+          </p>
+        </div>
+
+        <div class="showcase-section__content">
+          <div class="component-samples">
+            <div class="component-sample">
+              <p class="showcase-label">Primary</p>
+              <BaseButton>Primary action</BaseButton>
+            </div>
+            <div class="component-sample">
+              <p class="showcase-label">Secondary</p>
+              <BaseButton variant="secondary">Secondary action</BaseButton>
+            </div>
+            <div class="component-sample">
+              <p class="showcase-label">Text</p>
+              <BaseButton variant="text">Text action</BaseButton>
+            </div>
+            <div class="component-sample">
+              <p class="showcase-label">Disabled</p>
+              <BaseButton disabled>Unavailable</BaseButton>
+            </div>
+          </div>
+          <p class="showcase-note">Tab to a button to inspect its focus ring. Hover over enabled buttons to see their pointer state.</p>
+        </div>
+      </section>
+
+      <section id="links" class="showcase-section" aria-labelledby="links-heading">
+        <div class="showcase-section__heading">
+          <p class="showcase-overline">04 / Links</p>
+          <h2 id="links-heading" class="showcase-section__title">Underlined by default.</h2>
+          <p class="showcase-description">
+            Underlines preserve link recognition without relying on color alone. External destinations stay in the current tab.
+          </p>
+        </div>
+
+        <div class="showcase-section__content link-samples">
+          <p><BaseLink to="#type">Default internal link</BaseLink></p>
+          <p><BaseLink to="#links">Hover or focus this link</BaseLink></p>
+          <p>
+            <BaseLink to="https://example.com" external>
+              External link example <span aria-hidden="true">↗</span>
+            </BaseLink>
+          </p>
+        </div>
+      </section>
+
+      <section id="cards" class="showcase-section" aria-labelledby="cards-heading">
+        <div class="showcase-section__heading">
+          <p class="showcase-overline">05 / Cards</p>
+          <h2 id="cards-heading" class="showcase-section__title">Quiet structure.</h2>
+          <p class="showcase-description">
+            Paper surfaces use a fine Stone rule and a small radius. Elevation is not applied by default.
+          </p>
+        </div>
+
+        <div class="showcase-section__content card-samples">
+          <BaseCard>
+            <p class="showcase-label">Standard card</p>
+            <h3 class="card-sample__title">A simple content surface</h3>
+            <p class="card-sample__body">The existing BaseCard provides structure without adding a visual treatment of its own.</p>
+          </BaseCard>
+
+          <BaseCard>
+            <p class="showcase-label">Technical metadata</p>
+            <h3 class="card-sample__title">System details</h3>
+            <dl class="metadata-list">
+              <div><dt>Framework</dt><dd>Nuxt 3</dd></div>
+              <div><dt>Interface</dt><dd>Vue 3</dd></div>
+              <div><dt>Language</dt><dd>TypeScript</dd></div>
+            </dl>
+          </BaseCard>
+
+          <p class="showcase-note card-samples__note">
+            BaseCard is not clickable by design. Place a BaseLink or BaseButton inside it when an action is needed.
+          </p>
+        </div>
+      </section>
+
+      <section id="forms" class="showcase-section" aria-labelledby="forms-heading">
+        <div class="showcase-section__heading">
+          <p class="showcase-overline">06 / Forms</p>
+          <h2 id="forms-heading" class="showcase-section__title">Labels first.</h2>
+          <p class="showcase-description">
+            Native controls use associated labels, a discernible Navy border and the shared focus ring. Placeholder text supplements its label.
+          </p>
+        </div>
+
+        <div class="showcase-section__content form-samples">
+          <div class="form-sample">
+            <label class="form-label" for="showcase-name">Text input</label>
+            <input
+              id="showcase-name"
+              class="form-control"
+              name="name"
+              type="text"
+              placeholder="A short example"
+            >
+          </div>
+          <div class="form-sample">
+            <label class="form-label" for="showcase-message">Textarea</label>
+            <textarea
+              id="showcase-message"
+              class="form-control"
+              name="message"
+              placeholder="Write a few words…"
+            />
+          </div>
+          <div class="form-sample">
+            <label class="form-label" for="showcase-disabled">Disabled field</label>
+            <input
+              id="showcase-disabled"
+              class="form-control"
+              type="text"
+              value="Unavailable in this example"
+              disabled
+            >
+          </div>
+          <p class="showcase-note">Use Tab to inspect focus treatment. The visible label remains present when placeholder text disappears.</p>
+        </div>
+      </section>
+
+      <section id="layout" class="showcase-section" aria-labelledby="layout-heading">
+        <div class="showcase-section__heading">
+          <p class="showcase-overline">07 / Layout</p>
+          <h2 id="layout-heading" class="showcase-section__title">Space to read.</h2>
+          <p class="showcase-description">
+            Content widths and spacing come from shared layout tokens. Fluid gutters keep the same structure comfortable on smaller screens.
+          </p>
+        </div>
+
+        <div class="showcase-section__content layout-samples">
+          <div class="container-samples">
+            <div class="container-sample container-sample--reading">
+              <span>Reading measure</span>
+              <code>46 rem</code>
+            </div>
+            <div class="container-sample container-sample--wide">
+              <span>Wide container</span>
+              <code>76 rem</code>
+            </div>
+          </div>
+
+          <div class="spacing-samples">
+            <div v-for="sample in spacingSamples" :key="sample.token" class="spacing-sample">
+              <code>{{ sample.token }}</code>
+              <span class="spacing-sample__bar" :style="{ width: `var(${sample.token})` }" aria-hidden="true" />
+              <span>{{ sample.value }}</span>
+            </div>
+          </div>
+
+          <div class="border-samples">
+            <div class="border-sample">
+              <span>Subtle divider</span>
+              <hr>
+            </div>
+            <div class="border-sample">
+              <span>Control boundary</span>
+              <div class="border-sample__control">Navy / 1 px</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="showcase-footer">
+        <span class="showcase-label">End of reference</span>
+        <span class="showcase-label">Editorial Engineering / Renato Oliveira</span>
+      </footer>
+    </BaseContainer>
+  </main>
+</template>
+
+<style scoped>
+.showcase-page {
+  padding-block: var(--space-8) var(--space-24);
+}
+
+.showcase-header {
+  padding-block-end: var(--space-12);
+}
+
+.showcase-header__topline,
+.showcase-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  border-block-end: var(--border-width-standard) solid var(--border-subtle);
+  padding-block-end: var(--space-3);
+}
+
+.showcase-overline,
+.showcase-label {
+  color: var(--content-primary);
+  font-family: var(--font-family-mono);
+  font-size: var(--type-label);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--line-height-label);
+  text-transform: uppercase;
+}
+
+.showcase-overline {
+  margin-block-start: var(--space-12);
+  margin-block-end: var(--space-3);
+}
+
+.showcase-title {
+  max-width: 16ch;
+  color: var(--content-primary);
+  font-family: var(--font-family-display);
+  font-size: var(--type-display);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-height-display);
+}
+
+.showcase-intro {
+  max-width: var(--size-container-reading);
+  margin-block-start: var(--space-4);
+  color: var(--content-primary);
+  font-size: var(--type-body-large);
+  line-height: var(--line-height-body);
+}
+
+.showcase-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  border-block: var(--border-width-standard) solid var(--border-subtle);
+  padding-block: var(--space-4);
+}
+
+.showcase-index a {
+  color: var(--action-primary);
+  font-family: var(--font-family-mono);
+  font-size: var(--type-label);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.showcase-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--space-8);
+  border-block-end: var(--border-width-standard) solid var(--border-subtle);
+  padding-block: var(--space-16);
+  scroll-margin-block-start: var(--space-8);
+}
+
+.showcase-section__heading {
+  max-width: var(--size-container-reading);
+}
+
+.showcase-section__heading .showcase-overline {
+  margin-block: 0 var(--space-3);
+}
+
+.showcase-section__title {
+  max-width: 16ch;
+  color: var(--content-primary);
+  font-family: var(--font-family-display);
+  font-size: var(--type-h2);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-height-heading);
+}
+
+.showcase-description {
+  max-width: 42ch;
+  margin-block-start: var(--space-4);
+  color: var(--content-primary);
+  font-size: var(--type-body);
+  line-height: var(--line-height-body);
+}
+
+.showcase-section__content {
+  min-width: 0;
+}
+
+.showcase-subheading {
+  margin-block-end: var(--space-4);
+  color: var(--content-primary);
+  font-family: var(--font-family-sans);
+  font-size: var(--type-small);
+  font-weight: var(--weight-semibold);
+}
+
+.showcase-subheading--spaced {
+  margin-block-start: var(--space-8);
+}
+
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.palette-item {
+  min-width: 0;
+}
+
+.palette-item__swatch {
+  display: block;
+  min-height: 3rem;
+  border: var(--border-width-standard) solid var(--border-subtle);
+  border-radius: var(--shape-radius-sm);
+}
+
+.palette-item__details {
+  padding-block-start: var(--space-2);
+}
+
+.palette-item__name-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+}
+
+.palette-item__name,
+.functional-item__name {
+  color: var(--content-primary);
+  font-size: var(--type-small);
+  font-weight: var(--weight-semibold);
+}
+
+.palette-item code,
+.functional-item code,
+.container-sample code,
+.spacing-sample code {
+  color: var(--content-primary);
+  font-family: var(--font-family-mono);
+  font-size: var(--type-label);
+}
+
+.palette-item__details p {
+  margin-block-start: var(--space-1);
+  color: var(--content-primary);
+  font-size: var(--type-small);
+  line-height: var(--line-height-label);
+}
+
+.functional-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.functional-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.functional-item__swatch {
+  width: var(--space-4);
+  height: var(--space-4);
+  flex: 0 0 auto;
+  border: var(--border-width-standard) solid var(--border-subtle);
+  border-radius: var(--shape-radius-sm);
+}
+
+.showcase-note {
+  margin-block-start: var(--space-4);
+  color: var(--content-primary);
+  font-size: var(--type-small);
+  line-height: var(--line-height-body);
+}
+
+.type-samples,
+.component-samples,
+.card-samples,
+.form-samples,
+.layout-samples {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.type-sample {
+  min-width: 0;
+}
+
+.type-sample > .showcase-label {
+  display: block;
+  margin-block-end: var(--space-2);
+}
+
+.type-sample__display,
+.type-sample__h1,
+.type-sample__h2,
+.type-sample__h3 {
+  color: var(--content-primary);
+  font-family: var(--font-family-display);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-height-heading);
+}
+
+.type-sample__display {
+  font-size: var(--type-display);
+  line-height: var(--line-height-display);
+}
+
+.type-sample__h1 {
+  font-size: var(--type-h1);
+}
+
+.type-sample__h2 {
+  font-size: var(--type-h2);
+}
+
+.type-sample__h3 {
+  font-size: var(--type-h3);
+}
+
+.type-sample__body {
+  max-width: 58ch;
+  color: var(--content-primary);
+  font-size: var(--type-body);
+  line-height: var(--line-height-body);
+}
+
+.type-sample__secondary {
+  max-width: 58ch;
+  color: var(--content-primary);
+  font-size: var(--type-small);
+  line-height: var(--line-height-body);
+}
+
+.type-sample__technical,
+.type-sample__metadata {
+  color: var(--content-primary);
+  font-family: var(--font-family-mono);
+}
+
+.type-sample__technical {
+  font-size: var(--type-label);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+}
+
+.type-sample__metadata {
+  margin-block-start: var(--space-2);
+  font-size: var(--type-small);
+}
+
+.component-samples {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  align-items: start;
+}
+
+.component-sample {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+.link-samples {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-4);
+  padding-block: var(--space-2);
+}
+
+.card-samples {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  align-items: start;
+}
+
+.card-sample__title {
+  margin-block-start: var(--space-3);
+  color: var(--content-primary);
+  font-family: var(--font-family-display);
+  font-size: var(--type-h3);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-height-heading);
+}
+
+.card-sample__body {
+  margin-block-start: var(--space-3);
+  color: var(--content-primary);
+  font-size: var(--type-small);
+  line-height: var(--line-height-body);
+}
+
+.metadata-list {
+  display: grid;
+  gap: var(--space-2);
+  margin-block-start: var(--space-4);
+}
+
+.metadata-list > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+  border-block-end: var(--border-width-standard) solid var(--border-subtle);
+  padding-block-end: var(--space-2);
+}
+
+.metadata-list dt,
+.metadata-list dd {
+  margin: 0;
+  color: var(--content-primary);
+  font-family: var(--font-family-mono);
+  font-size: var(--type-small);
+}
+
+.card-samples__note {
+  grid-column: 1 / -1;
+}
+
+.form-samples {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  align-items: start;
+}
+
+.form-sample {
+  min-width: 0;
+}
+
+.form-samples > .showcase-note {
+  grid-column: 1 / -1;
+}
+
+.container-samples {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.container-sample {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border: var(--border-width-standard) solid var(--border-subtle);
+  padding: var(--space-3) var(--space-4);
+  color: var(--content-primary);
+  font-size: var(--type-small);
+}
+
+.container-sample--reading {
+  width: min(100%, var(--size-container-reading));
+}
+
+.container-sample--wide {
+  width: min(100%, var(--size-container-wide));
+}
+
+.spacing-samples {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.spacing-sample {
+  display: grid;
+  grid-template-columns: minmax(6rem, auto) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--content-primary);
+  font-size: var(--type-small);
+}
+
+.spacing-sample__bar {
+  display: block;
+  height: var(--space-2);
+  min-width: var(--space-1);
+  background: var(--action-primary);
+}
+
+.border-samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-6);
+}
+
+.border-sample {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  color: var(--content-primary);
+  font-size: var(--type-small);
+}
+
+.border-sample hr {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-block-start: var(--border-width-standard) solid var(--border-subtle);
+}
+
+.border-sample__control {
+  min-height: 2.75rem;
+  border: var(--border-width-standard) solid var(--border-control);
+  border-radius: var(--shape-radius-sm);
+  padding: var(--space-3) var(--space-4);
+}
+
+.showcase-footer {
+  margin-block-start: var(--space-12);
+  border-block-start: var(--border-width-standard) solid var(--border-subtle);
+  border-block-end: 0;
+  padding-block-start: var(--space-3);
+}
+</style>

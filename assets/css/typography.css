@@ -1,0 +1,71 @@
+html {
+  background: var(--surface-page);
+  color: var(--content-primary);
+  font-family: var(--font-family-sans);
+  font-size: var(--type-body);
+  line-height: var(--line-height-body);
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--surface-page);
+  color: var(--content-primary);
+  font-family: var(--font-family-sans);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-block: 0;
+  color: var(--content-primary);
+  font-family: var(--font-family-display);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-height-heading);
+}
+
+h1 {
+  font-size: var(--type-h1);
+}
+
+h2 {
+  font-size: var(--type-h2);
+}
+
+h3 {
+  font-size: var(--type-h3);
+}
+
+p {
+  margin-block: 0;
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-family-mono);
+}
+
+:focus-visible {
+  outline: var(--border-width-focus) solid var(--focus-ring);
+  outline-offset: var(--space-1);
+}
+
+::selection {
+  background: var(--brand-navy);
+  color: var(--brand-paper);
+}

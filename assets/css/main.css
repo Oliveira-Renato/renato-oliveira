@@ -1,0 +1,133 @@
+@import "tailwindcss";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource-variable/geist/wght.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "./tokens.css";
+@import "./typography.css";
+
+@layer components {
+  .base-button {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    border: var(--border-width-standard) solid transparent;
+    border-radius: var(--shape-radius-sm);
+    padding: var(--space-3) var(--space-4);
+    font-family: var(--font-family-sans);
+    font-size: var(--type-small);
+    font-weight: var(--weight-medium);
+    line-height: var(--line-height-tight);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .base-button:active {
+    transform: translateY(1px);
+  }
+
+  .base-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  .base-button--primary {
+    background: var(--action-primary);
+    color: var(--action-on-primary);
+  }
+
+  .base-button--primary:hover:not(:disabled) {
+    background: var(--action-primary-hover);
+  }
+
+  .base-button--secondary {
+    border-color: var(--border-control);
+    background: var(--surface-page);
+    color: var(--action-primary);
+  }
+
+  .base-button--secondary:hover:not(:disabled) {
+    background: var(--surface-hover);
+  }
+
+  .base-button--text {
+    background: transparent;
+    color: var(--action-primary);
+    padding-inline: var(--space-2);
+  }
+
+  .base-button--text:hover:not(:disabled) {
+    background: var(--surface-hover);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .base-link {
+    color: var(--action-primary);
+    font-family: var(--font-family-sans);
+    text-decoration: underline;
+    text-decoration-color: currentcolor;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .base-link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .base-link:active {
+    color: var(--content-primary);
+  }
+
+  .base-card {
+    border: var(--border-width-standard) solid var(--border-subtle);
+    border-radius: var(--shape-radius-sm);
+    background: var(--surface-page);
+    padding: var(--space-6);
+  }
+
+  .base-container {
+    width: min(calc(100% - var(--page-gutter) - var(--page-gutter)), var(--size-container-wide));
+    margin-inline: auto;
+  }
+
+  .form-label {
+    display: block;
+    margin-block-end: var(--space-2);
+    color: var(--content-primary);
+    font-size: var(--type-small);
+    font-weight: var(--weight-medium);
+  }
+
+  .form-control {
+    display: block;
+    width: 100%;
+    min-height: 2.75rem;
+    border: var(--border-width-standard) solid var(--border-control);
+    border-radius: var(--shape-radius-sm);
+    background: var(--surface-page);
+    color: var(--content-primary);
+    padding: var(--space-3) var(--space-4);
+    font-family: var(--font-family-sans);
+    font-size: var(--type-body);
+    line-height: var(--line-height-body);
+  }
+
+  .form-control::placeholder {
+    color: var(--content-primary);
+    opacity: 0.72;
+  }
+
+  textarea.form-control {
+    min-height: 8rem;
+    resize: vertical;
+  }
+
+  .form-control:disabled {
+    background: var(--surface-hover);
+    cursor: not-allowed;
+  }
+}
