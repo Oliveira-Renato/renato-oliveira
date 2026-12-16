@@ -23,6 +23,8 @@ for (const viewport of viewports) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height })
     await page.goto('/')
     await page.evaluate(() => document.fonts.ready)
+    expect(await page.evaluate(() => document.fonts.check('400 16px "Libre Baskerville"'))).toBe(true)
+    expect(await page.evaluate(() => document.fonts.check('italic 400 16px "Libre Baskerville"'))).toBe(true)
     const corners = page.locator('.hero .victorian-corner')
     await expect(corners).toHaveCount(4)
     await expect.poll(() => corners.first().evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true)
@@ -35,7 +37,7 @@ for (const viewport of viewports) {
     await expect.poll(() => compactImage.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true)
     await compactImage.evaluate((image: HTMLImageElement) => image.decode())
     await page.evaluate(() => scrollTo(0, 0))
-    await page.screenshot({ path: `artifacts/visual-review-01/home-${viewport.name}.png` })
+    await page.screenshot({ path: `test-results/visual-review-01/home-${viewport.name}.png` })
 
     const header = page.locator('.site-header')
     const nav = header.getByRole('navigation', { name: 'Primary navigation' })
@@ -44,7 +46,7 @@ for (const viewport of viewports) {
     await expect(header.getByRole('button', { name: 'PT-BR' })).toBeVisible()
     const hero = page.locator('.hero')
     if (viewport.name === 'mobile') {
-      await hero.screenshot({ path: 'artifacts/visual-review-01/home-mobile-hero.png' })
+      await hero.screenshot({ path: 'test-results/visual-review-01/home-mobile-hero.png' })
     }
     const heading = page.getByRole('heading', { name: 'Renato Oliveira.' })
     const cta = page.getByRole('link', { name: /Explore selected work/ })
@@ -131,6 +133,11 @@ for (const viewport of viewports) {
     expect(contrast).toBeGreaterThanOrEqual(4.5)
     if (viewport.width >= 1024) {
       expect(geometry.nameScrollWidth).toBeLessThanOrEqual(geometry.nameWidth + 1)
+      const subtitle = await page.locator('.hero-subtitle').evaluate(element => {
+        const style = getComputedStyle(element)
+        return { height: element.getBoundingClientRect().height, lineHeight: Number.parseFloat(style.lineHeight) }
+      })
+      expect(subtitle.height).toBeLessThanOrEqual(subtitle.lineHeight + 1)
     }
 
     await page.getByRole('button', { name: 'PT-BR' }).click()
@@ -156,5 +163,5 @@ test('plaque variants appear in the design system', async ({ page }) => {
   await expect(section.locator('.victorian-plaque--compact')).toHaveCount(1)
   await section.locator('.victorian-plaque--compact img').scrollIntoViewIfNeeded()
   await expect.poll(() => section.locator('.victorian-plaque--compact img').evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true)
-  await section.screenshot({ path: 'artifacts/visual-review-01/design-system-plaques.png' })
+  await section.screenshot({ path: 'test-results/visual-review-01/design-system-plaques.png' })
 })

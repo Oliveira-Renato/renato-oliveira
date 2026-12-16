@@ -105,17 +105,17 @@ useSeoMeta({
           <p class="showcase-overline">02 / Typography</p>
           <h2 id="type-heading" class="showcase-section__title">Three voices. One hierarchy.</h2>
           <p class="showcase-description">
-            Instrument Serif sets editorial emphasis, Geist keeps interfaces readable, and IBM Plex Mono labels technical detail.
+            Libre Baskerville sets editorial emphasis, Geist keeps interfaces readable, and IBM Plex Mono labels technical detail.
           </p>
         </div>
 
         <div class="showcase-section__content type-samples">
           <div class="type-sample">
-            <p class="showcase-label">Display / Instrument Serif 400</p>
+            <p class="showcase-label">Display / Libre Baskerville 400</p>
             <p class="type-sample__display">Thoughtful by design.</p>
           </div>
           <div class="type-sample type-sample--hierarchy">
-            <p class="showcase-label">Heading hierarchy / Instrument Serif</p>
+            <p class="showcase-label">Heading hierarchy / Libre Baskerville</p>
             <p class="type-sample__h1">Heading one</p>
             <p class="type-sample__h2">Heading two</p>
             <p class="type-sample__h3">Heading three</p>

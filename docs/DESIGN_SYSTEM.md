@@ -21,7 +21,7 @@ Success `#8FB99A`, Warning `#D6AE6C` e Error `#E49A91` são estados acompanhados
 
 ## Tipografia
 
-Instrument Serif 400 para display e títulos; Geist Sans 400–700 para corpo e interface; IBM Plex Mono 400–500 para metadados. Escala: display `clamp(3.5rem, 8vw, 6rem)`, H1 `clamp(2.75rem, 5vw, 4.5rem)`, H2 `clamp(2.25rem, 4vw, 3.25rem)`, H3 `clamp(1.75rem, 3vw, 2.25rem)`, corpo 1 rem, pequeno .875 rem e rótulo .6875 rem. Corpo usa line height 1.6, títulos 1.12.
+Libre Baskerville 400 para display e títulos; Geist Sans 400–700 para corpo e interface; IBM Plex Mono 400–500 para metadados. Escala: display `clamp(3rem, 7vw, 5.25rem)`, H1 `clamp(2.5rem, 4.3vw, 4rem)`, H2 `clamp(2rem, 3.5vw, 2.8rem)`, H3 `clamp(1.5rem, 2.5vw, 2rem)`, corpo 1 rem, pequeno .875 rem e rótulo .6875 rem. Corpo usa line height 1.6, títulos 1.12.
 
 ## Espaço e layout
 

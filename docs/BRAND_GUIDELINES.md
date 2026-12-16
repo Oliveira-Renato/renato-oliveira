@@ -24,7 +24,7 @@ Success `#8FB99A`, Warning `#D6AE6C` e Error `#E49A91` sempre acompanham rótulo
 
 ## Tipografia e composição
 
-Instrument Serif define títulos e itálicos editoriais. Geist Sans sustenta corpo e interface. IBM Plex Mono identifica metadados e numeração. Espaço amplo, linhas finas e diagramas leves reforçam a referência investigativa sem prejudicar o conteúdo.
+Libre Baskerville define títulos e itálicos editoriais. Geist Sans sustenta corpo e interface. IBM Plex Mono identifica metadados e numeração. Espaço amplo, linhas finas e diagramas leves reforçam a referência investigativa sem prejudicar o conteúdo.
 
 ## Acessibilidade
 

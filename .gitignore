@@ -10,3 +10,4 @@ dist
 npm-debug.log*
 test-results/
 playwright-report/
+artifacts/

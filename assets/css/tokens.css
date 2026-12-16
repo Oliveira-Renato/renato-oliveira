@@ -28,7 +28,7 @@
   --focus-ring: #d6ae6c;
 
   /* Typography */
-  --font-family-display: "Instrument Serif", Georgia, serif;
+  --font-family-display: "Libre Baskerville", Georgia, serif;
   --font-family-sans: "Geist Variable", "Geist", system-ui, sans-serif;
   --font-family-mono: "IBM Plex Mono", ui-monospace, monospace;
   --weight-regular: 400;
@@ -40,10 +40,10 @@
   --line-height-tight: 1.25;
   --line-height-body: 1.6;
   --line-height-label: 1.4;
-  --type-display: clamp(3.5rem, 8vw, 6rem);
-  --type-h1: clamp(2.75rem, 5vw, 4.5rem);
-  --type-h2: clamp(2.25rem, 4vw, 3.25rem);
-  --type-h3: clamp(1.75rem, 3vw, 2.25rem);
+  --type-display: clamp(3rem, 7vw, 5.25rem);
+  --type-h1: clamp(2.5rem, 4.3vw, 4rem);
+  --type-h2: clamp(2rem, 3.5vw, 2.8rem);
+  --type-h3: clamp(1.5rem, 2.5vw, 2rem);
   --type-body-large: 1.25rem;
   --type-body: 1rem;
   --type-small: 0.875rem;
