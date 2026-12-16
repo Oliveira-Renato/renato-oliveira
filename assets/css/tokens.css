@@ -1,30 +1,31 @@
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
   /* Brand palette */
-  --brand-paper: #f3f0e9;
-  --brand-ink: #191d22;
-  --brand-navy: #24445b;
-  --brand-copper: #c47750;
-  --brand-stone: #d8d3c9;
+  --brand-paper: #0d0e10;
+  --brand-ink: #e8dec8;
+  --brand-navy: #c89b54;
+  --brand-copper: #b58945;
+  --brand-stone: #5a492e;
 
   /* Functional palette */
-  --status-success: #527a62;
-  --status-warning: #b58a45;
-  --status-error: #b65b53;
+  --status-success: #8fb99a;
+  --status-warning: #d6ae6c;
+  --status-error: #e49a91;
 
   /* Semantic color roles */
   --surface-page: var(--brand-paper);
-  --surface-raised: var(--brand-paper);
-  --surface-hover: color-mix(in srgb, var(--brand-paper) 86%, var(--brand-stone));
+  --surface-raised: #15171b;
+  --surface-hover: color-mix(in srgb, var(--surface-raised) 85%, var(--brand-stone));
   --content-primary: var(--brand-ink);
+  --content-secondary: #bcb29f;
   --action-primary: var(--brand-navy);
-  --action-primary-hover: color-mix(in srgb, var(--brand-navy) 88%, var(--brand-ink));
+  --action-primary-hover: color-mix(in srgb, var(--brand-navy) 85%, var(--brand-ink));
   --action-on-primary: var(--brand-paper);
   --accent-editorial: var(--brand-copper);
-  --border-subtle: var(--brand-stone);
+  --border-subtle: #2e2922;
   --border-control: var(--brand-navy);
-  --focus-ring: var(--brand-navy);
+  --focus-ring: #d6ae6c;
 
   /* Typography */
   --font-family-display: "Instrument Serif", Georgia, serif;
@@ -69,7 +70,7 @@
   --border-width-strong: 2px;
   --border-width-focus: 2px;
   --elevation-none: none;
-  --elevation-subtle: 0 1px 2px color-mix(in srgb, var(--brand-ink) 8%, transparent);
+  --elevation-subtle: 0 1px 2px color-mix(in srgb, var(--brand-paper) 40%, transparent);
 
   /* Layout and responsive values */
   --size-container-reading: 46rem;

@@ -45,7 +45,7 @@
 
   .base-button--secondary {
     border-color: var(--border-control);
-    background: var(--surface-page);
+    background: var(--surface-raised);
     color: var(--action-primary);
   }
 
@@ -85,7 +85,7 @@
   .base-card {
     border: var(--border-width-standard) solid var(--border-subtle);
     border-radius: var(--shape-radius-sm);
-    background: var(--surface-page);
+    background: var(--surface-raised);
     padding: var(--space-6);
   }
 

@@ -1,0 +1,160 @@
+import { expect, test } from '@playwright/test'
+
+function luminance(rgb: string) {
+  const channels = rgb.match(/[\d.]+/g)!.slice(0, 3).map(Number)
+  const linear = channels.map(value => {
+    const channel = value / 255
+    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+  })
+  return linear[0] * 0.2126 + linear[1] * 0.7152 + linear[2] * 0.0722
+}
+
+const viewports = [
+  { name: 'wide-monitor', width: 1995, height: 995 },
+  { name: 'short-desktop', width: 1464, height: 706 },
+  { name: 'desktop', width: 1440, height: 900 },
+  { name: 'laptop', width: 1366, height: 768 },
+  { name: 'tablet', width: 768, height: 1024 },
+  { name: 'mobile', width: 390, height: 844 },
+] as const
+
+for (const viewport of viewports) {
+  test(`${viewport.name} ${viewport.width}x${viewport.height}`, async ({ page }) => {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height })
+    await page.goto('/')
+    await page.evaluate(() => document.fonts.ready)
+    const corners = page.locator('.hero .victorian-corner')
+    await expect(corners).toHaveCount(4)
+    await expect.poll(() => corners.first().evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true)
+    for (const corner of await corners.all()) {
+      await expect(corner).toHaveAttribute('aria-hidden', 'true')
+      await expect(corner).toHaveAttribute('role', 'presentation')
+    }
+    const compactImage = page.locator('.hero-meta .victorian-plaque img')
+    await compactImage.scrollIntoViewIfNeeded()
+    await expect.poll(() => compactImage.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true)
+    await compactImage.evaluate((image: HTMLImageElement) => image.decode())
+    await page.evaluate(() => scrollTo(0, 0))
+    await page.screenshot({ path: `artifacts/visual-review-01/home-${viewport.name}.png` })
+
+    const header = page.locator('.site-header')
+    const nav = header.getByRole('navigation', { name: 'Primary navigation' })
+    await expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'location')
+    await expect(header.getByRole('button', { name: 'EN' })).toBeVisible()
+    await expect(header.getByRole('button', { name: 'PT-BR' })).toBeVisible()
+    const hero = page.locator('.hero')
+    if (viewport.name === 'mobile') {
+      await hero.screenshot({ path: 'artifacts/visual-review-01/home-mobile-hero.png' })
+    }
+    const heading = page.getByRole('heading', { name: 'Renato Oliveira.' })
+    const cta = page.getByRole('link', { name: /Explore selected work/ })
+    await expect(heading).toBeVisible()
+    await expect(cta).toBeVisible()
+    const heroPlaque = page.locator('.hero-copy .victorian-plaque')
+    const compactPlaque = page.locator('.hero-meta .victorian-plaque')
+    await expect(heroPlaque).toContainText('Full Stack Developer')
+    await expect(compactPlaque).toContainText('PORTFOLIO — 2026')
+    await expect(heroPlaque.locator('img')).toHaveAttribute('aria-hidden', 'true')
+    await expect(heroPlaque.locator('img')).toHaveAttribute('role', 'presentation')
+
+    const headerBox = await header.boundingBox()
+    const heroBox = await hero.boundingBox()
+    expect(headerBox).not.toBeNull()
+    expect(heroBox).not.toBeNull()
+    expect(heroBox!.height).toBeGreaterThanOrEqual(viewport.height - headerBox!.height - 2)
+    if (viewport.width >= 901) {
+      expect(heroBox!.y + heroBox!.height).toBeLessThanOrEqual(viewport.height + 2)
+    }
+    const cornerBoxes = await Promise.all((await corners.all()).map(corner => corner.boundingBox()))
+    const [topLeft, topRight, bottomLeft, bottomRight] = cornerBoxes
+    for (const box of cornerBoxes) {
+      expect(box).not.toBeNull()
+      expect(box!.x).toBeGreaterThanOrEqual(0)
+      expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width + 1)
+    }
+    expect(Math.abs(topLeft!.y - topRight!.y)).toBeLessThan(1)
+    expect(Math.abs(bottomLeft!.y - bottomRight!.y)).toBeLessThan(1)
+    expect(Math.abs(topLeft!.x - (viewport.width - topRight!.x - topRight!.width))).toBeLessThan(1)
+    expect(Math.abs(bottomLeft!.x - (viewport.width - bottomRight!.x - bottomRight!.width))).toBeLessThan(1)
+
+    const geometry = await page.evaluate(() => {
+      const hero = document.querySelector('.hero')!.getBoundingClientRect()
+      const copy = document.querySelector('.hero-copy')!.getBoundingClientRect()
+      const meta = document.querySelector('.hero-meta')!.getBoundingClientRect()
+      const illustration = document.querySelector('.investigation')!.getBoundingClientRect()
+      const cta = document.querySelector('.hero-primary')!.getBoundingClientRect()
+      const name = document.querySelector('#hero-title')! as HTMLElement
+      const style = getComputedStyle(document.querySelector('.hero-primary')!)
+      return {
+        viewportWidth: innerWidth,
+        scrollWidth: document.documentElement.scrollWidth,
+        copyLeft: copy.left,
+        copyRight: copy.right,
+        copyTop: copy.top,
+        copyBottom: copy.bottom,
+        metaTop: meta.top,
+        metaBottom: meta.bottom,
+        illustrationTop: illustration.top,
+        illustrationBottom: illustration.bottom,
+        heroTop: hero.top,
+        heroBottom: hero.bottom,
+        ctaLeft: cta.left,
+        ctaRight: cta.right,
+        ctaWidth: cta.width,
+        nameWidth: name.clientWidth,
+        nameScrollWidth: name.scrollWidth,
+        ctaColor: style.color,
+        ctaBackground: style.backgroundColor,
+      }
+    })
+    expect(geometry.scrollWidth).toBeLessThanOrEqual(geometry.viewportWidth + 1)
+    expect(geometry.copyLeft).toBeGreaterThanOrEqual(0)
+    expect(geometry.copyRight).toBeLessThanOrEqual(viewport.width + 1)
+    expect(geometry.copyTop).toBeGreaterThanOrEqual(geometry.heroTop - 1)
+    expect(geometry.copyBottom).toBeLessThanOrEqual(geometry.heroBottom + 1)
+    expect(geometry.metaTop).toBeGreaterThanOrEqual(geometry.heroTop - 1)
+    expect(geometry.metaBottom).toBeLessThanOrEqual(geometry.heroBottom + 1)
+    if (viewport.width >= 901) {
+      const compactBox = await compactPlaque.boundingBox()
+      const metadataBox = await page.locator('.hero-meta > span:last-child').boundingBox()
+      expect(compactBox!.x).toBeGreaterThan(metadataBox!.x)
+      expect(compactBox!.y + compactBox!.height).toBeLessThanOrEqual(viewport.height + 1)
+    }
+    expect(geometry.illustrationTop).toBeGreaterThanOrEqual(geometry.heroTop - 1)
+    expect(geometry.illustrationBottom).toBeLessThanOrEqual(geometry.heroBottom + 1)
+    expect(geometry.ctaLeft).toBeGreaterThanOrEqual(0)
+    expect(geometry.ctaRight).toBeLessThanOrEqual(viewport.width + 1)
+    expect(geometry.ctaWidth).toBeGreaterThan(100)
+    const foreground = luminance(geometry.ctaColor)
+    const background = luminance(geometry.ctaBackground)
+    const contrast = (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05)
+    expect(contrast).toBeGreaterThanOrEqual(4.5)
+    if (viewport.width >= 1024) {
+      expect(geometry.nameScrollWidth).toBeLessThanOrEqual(geometry.nameWidth + 1)
+    }
+
+    await page.getByRole('button', { name: 'PT-BR' }).click()
+    await expect(heroPlaque).toContainText('Desenvolvedor Full Stack')
+    const plaqueBounds = await heroPlaque.boundingBox()
+    expect(plaqueBounds!.x).toBeGreaterThanOrEqual(0)
+    expect(plaqueBounds!.x + plaqueBounds!.width).toBeLessThanOrEqual(viewport.width + 1)
+    await expect(page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Projetos' })).toBeVisible()
+    await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Projetos' }).click()
+    await expect(page).toHaveURL(/#work$/)
+    await expect(page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Projetos' })).toHaveAttribute('aria-current', 'location')
+    await page.goto('/')
+    await page.locator('.hero-primary').click()
+    await expect(page).toHaveURL(/#work$/)
+  })
+}
+
+test('plaque variants appear in the design system', async ({ page }) => {
+  await page.goto('/design-system')
+  const section = page.locator('#plaques')
+  await section.scrollIntoViewIfNeeded()
+  await expect(section.locator('.victorian-plaque--hero')).toHaveCount(2)
+  await expect(section.locator('.victorian-plaque--compact')).toHaveCount(1)
+  await section.locator('.victorian-plaque--compact img').scrollIntoViewIfNeeded()
+  await expect.poll(() => section.locator('.victorian-plaque--compact img').evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true)
+  await section.screenshot({ path: 'artifacts/visual-review-01/design-system-plaques.png' })
+})

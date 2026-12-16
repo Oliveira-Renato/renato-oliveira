@@ -1,16 +1,16 @@
 <script setup lang="ts">
 const palette = [
-  { name: 'Paper', hex: '#F3F0E9', token: '--brand-paper', use: 'Fundo principal e conteúdo sobre ações escuras' },
-  { name: 'Ink', hex: '#191D22', token: '--brand-ink', use: 'Texto principal e conteúdo de alto destaque' },
-  { name: 'Navy', hex: '#24445B', token: '--brand-navy', use: 'Ações, links, bordas de controle e foco' },
-  { name: 'Copper', hex: '#C47750', token: '--brand-copper', use: 'Acentos editoriais pontuais' },
-  { name: 'Stone', hex: '#D8D3C9', token: '--brand-stone', use: 'Divisores e bordas sutis' },
+  { name: 'Charcoal', hex: '#0D0E10', token: '--brand-paper', use: 'Fundo principal' },
+  { name: 'Parchment', hex: '#E8DEC8', token: '--brand-ink', use: 'Texto principal' },
+  { name: 'Aged brass', hex: '#C89B54', token: '--brand-navy', use: 'Ações, links e bordas de controle' },
+  { name: 'Editorial brass', hex: '#B58945', token: '--brand-copper', use: 'Acentos pontuais' },
+  { name: 'Frame', hex: '#5A492E', token: '--brand-stone', use: 'Molduras e linhas finas' },
 ]
 
 const functionalColors = [
-  { name: 'Success', hex: '#527A62', token: '--status-success' },
-  { name: 'Warning', hex: '#B58A45', token: '--status-warning' },
-  { name: 'Error', hex: '#B65B53', token: '--status-error' },
+  { name: 'Success', hex: '#8FB99A', token: '--status-success' },
+  { name: 'Warning', hex: '#D6AE6C', token: '--status-warning' },
+  { name: 'Error', hex: '#E49A91', token: '--status-error' },
 ]
 
 const spacingSamples = [
@@ -37,7 +37,7 @@ useSeoMeta({
           <span class="showcase-label">UI reference / 01</span>
         </div>
         <p class="showcase-overline">Brand system</p>
-        <h1 class="showcase-title">Editorial Engineering</h1>
+        <h1 class="showcase-title">Victorian Deduction</h1>
         <p class="showcase-intro">
           A visual reference for the brand palette, typography and foundational interface components.
         </p>
@@ -51,6 +51,7 @@ useSeoMeta({
         <a href="#cards">05 / Cards</a>
         <a href="#forms">06 / Forms</a>
         <a href="#layout">07 / Layout</a>
+        <a href="#plaques">08 / Plaques</a>
       </nav>
 
       <section id="brand" class="showcase-section" aria-labelledby="brand-heading">
@@ -58,7 +59,7 @@ useSeoMeta({
           <p class="showcase-overline">01 / Identity</p>
           <h2 id="brand-heading" class="showcase-section__title">Color, with purpose.</h2>
           <p class="showcase-description">
-            Paper is the canvas, Ink carries the reading, and Navy marks interaction. Copper stays a quiet accent.
+            Charcoal sets the scene, parchment carries the reading, and aged brass marks interaction.
           </p>
         </div>
 
@@ -94,7 +95,7 @@ useSeoMeta({
             </li>
           </ul>
           <p class="showcase-note">
-            Status color is paired with a label; Copper, Stone and status hues are not used as small text on Paper.
+            Status color is paired with a label. Dark brass is reserved for accents, not essential small text.
           </p>
         </div>
       </section>
@@ -128,7 +129,7 @@ useSeoMeta({
           <div class="type-sample">
             <p class="showcase-label">Secondary / Geist Sans 400</p>
             <p class="type-sample__secondary">
-              Supporting information remains legible in Ink, with hierarchy created through size and placement rather than weak contrast.
+              Supporting information remains legible on the dark surface, with hierarchy created through size and placement.
             </p>
           </div>
           <div class="type-sample">
@@ -196,7 +197,7 @@ useSeoMeta({
           <p class="showcase-overline">05 / Cards</p>
           <h2 id="cards-heading" class="showcase-section__title">Quiet structure.</h2>
           <p class="showcase-description">
-            Paper surfaces use a fine Stone rule and a small radius. Elevation is not applied by default.
+            Raised charcoal surfaces use a fine frame line and a small radius. Elevation is not applied by default.
           </p>
         </div>
 
@@ -228,7 +229,7 @@ useSeoMeta({
           <p class="showcase-overline">06 / Forms</p>
           <h2 id="forms-heading" class="showcase-section__title">Labels first.</h2>
           <p class="showcase-description">
-            Native controls use associated labels, a discernible Navy border and the shared focus ring. Placeholder text supplements its label.
+            Native controls use associated labels, a discernible brass border and the shared focus ring. Placeholder text supplements its label.
           </p>
         </div>
 
@@ -302,21 +303,56 @@ useSeoMeta({
             </div>
             <div class="border-sample">
               <span>Control boundary</span>
-              <div class="border-sample__control">Navy / 1 px</div>
+              <div class="border-sample__control">Brass / 1 px</div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="plaques" class="showcase-section" aria-labelledby="plaques-heading">
+        <div class="showcase-section__heading">
+          <p class="showcase-overline">08 / Ornament</p>
+          <h2 id="plaques-heading" class="showcase-section__title">Plaques with real text.</h2>
+          <p class="showcase-description">
+            The PNG supplies the ornamental frame; the label remains selectable HTML text. Both variants follow their content width.
+          </p>
+        </div>
+        <div class="showcase-section__content plaque-examples">
+          <div>
+            <p class="showcase-label">Hero / EN</p>
+            <VictorianPlaqueBadge label="FULL STACK DEVELOPER" variant="hero" />
+          </div>
+          <div>
+            <p class="showcase-label">Hero / PT-BR</p>
+            <VictorianPlaqueBadge label="DESENVOLVEDOR FULL STACK" variant="hero" />
+          </div>
+          <div>
+            <p class="showcase-label">Compact / metadata</p>
+            <VictorianPlaqueBadge label="PORTFOLIO — 2026" variant="compact" />
           </div>
         </div>
       </section>
 
       <footer class="showcase-footer">
         <span class="showcase-label">End of reference</span>
-        <span class="showcase-label">Editorial Engineering / Renato Oliveira</span>
+        <span class="showcase-label">Victorian Deduction / Renato Oliveira</span>
       </footer>
     </BaseContainer>
   </main>
 </template>
 
 <style scoped>
+.plaque-examples {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-6);
+}
+
+.plaque-examples .showcase-label {
+  display: block;
+  margin-block-end: var(--space-2);
+}
+
 .showcase-page {
   padding-block: var(--space-8) var(--space-24);
 }

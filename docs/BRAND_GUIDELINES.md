@@ -1,54 +1,31 @@
 # Renato Oliveira — Brand Guidelines
 
-## Identity
+## Direção oficial: Victorian Deduction
 
-**Visual direction:** Editorial Engineering
+**Victorian Deduction** é a identidade visual padrão do portfólio. A referência a Sherlock Engineering descreve o conceito de investigação aplicado à arquitetura de sistemas; não é um nome alternativo da marca. Esta direção substitui Editorial Engineering como referência para futuras páginas e componentes.
 
-The identity pairs the clarity and restraint of editorial publishing with precise, understated technical references. It should feel personal, deliberate and professionally crafted. Layout, type and content hierarchy do the expressive work; interface decoration stays functional.
+Identidade editorial escura inspirada em investigação e arquitetura de sistemas. Fundo carvão, texto pergaminho e detalhes em latão envelhecido. A leitura continua prioritária; ornamentos servem à orientação visual.
 
-## Principles
+## Paleta
 
-- Give content a clear reading order and generous room to breathe.
-- Use display typography for editorial emphasis and sans-serif typography for usable interfaces.
-- Use monospaced type only where it clarifies technical labels or metadata.
-- Prefer simple geometry, fine rules and restrained color accents.
-- Keep interactions recognizable, keyboard accessible and visually explicit.
-- Avoid generic portfolio patterns, excessive gradients, glass effects, unnecessary motion, oversized rounded cards and decoration without a purpose.
-
-## Official palette
-
-| Name | Value | Intended use |
+| Papel | Cor | Uso |
 | --- | --- | --- |
-| Paper | `#F3F0E9` | Default page and raised-surface background; text on dark primary controls. |
-| Ink | `#191D22` | Primary text and high-emphasis content. |
-| Navy | `#24445B` | Primary actions, links, focus indicators and control outlines. |
-| Copper | `#C47750` | Sparse editorial accent, such as a small rule or non-text marker. Avoid for small text on Paper. |
-| Stone | `#D8D3C9` | Subtle separators and low-emphasis borders. Use a stronger border token for controls that need to be discernible. |
-| Success | `#527A62` | Success status icon or indicator. Pair with Ink text on Paper. |
-| Warning | `#B58A45` | Warning status icon or indicator. Pair with Ink text on Paper. |
-| Error | `#B65B53` | Error status icon or indicator. Pair with Ink text on Paper. |
+| Fundo | `#0D0E10` | Página e hero. |
+| Superfície | `#15171B` | Cards e painéis. |
+| Pergaminho | `#E8DEC8` | Texto principal. |
+| Texto secundário | `#BCB29F` | Descrições e notas. |
+| Latão | `#C89B54` | Ações e referências técnicas. |
+| Latão editorial | `#B58945` | Detalhes pontuais. |
+| Borda sutil | `#2E2922` | Divisores. |
+| Borda estrutural | `#5A492E` | Molduras leves. |
+| Foco | `#D6AE6C` | Contorno visível. |
 
-Paper is the default background, Ink the default text, and Navy the primary interactive color. Copper is intentionally rare. Functional status colors identify states; status meaning must also be conveyed in text or an icon shape, never color alone.
+Success `#8FB99A`, Warning `#D6AE6C` e Error `#E49A91` sempre acompanham rótulos textuais. O latão escuro não deve carregar texto essencial pequeno.
 
-No additional brand hues are part of this palette. Derived interaction shades may be produced from the official colors with `color-mix()` and remain implementation details rather than new brand colors.
+## Tipografia e composição
 
-## Typography
+Instrument Serif define títulos e itálicos editoriais. Geist Sans sustenta corpo e interface. IBM Plex Mono identifica metadados e numeração. Espaço amplo, linhas finas e diagramas leves reforçam a referência investigativa sem prejudicar o conteúdo.
 
-- **Instrument Serif:** display headlines and editorial emphasis. Use regular weight; the family is intentionally not used for dense interface text.
-- **Geist Sans:** paragraphs, navigation, controls and general interface content. Use regular weight for reading and medium or semibold for emphasis.
-- **IBM Plex Mono:** technical labels, metadata and short technology references. Keep it to short, functional text.
+## Acessibilidade
 
-The font files are self-hosted through Fontsource packages. System fallbacks are declared for resilience. Do not load these families from a third-party runtime stylesheet.
-
-## Tone and composition
-
-Use direct, considered language and clear alignment. Let headings, whitespace and purposeful rules create hierarchy. Technical references should support the content rather than turn the interface into a dashboard or code-themed decoration.
-
-## Accessibility
-
-- Keep body copy and control labels at or above 16 CSS px unless a smaller size is clearly nonessential metadata.
-- Maintain WCAG 2.2 AA contrast for text (4.5:1 for normal text; 3:1 for large text) and meaningful non-text controls (3:1 against adjacent colors).
-- Navy on Paper and Ink on Paper are suitable for normal text. Copper, Stone and the functional colors do not reliably meet normal-text contrast on Paper; use them as restrained non-text signals or pair status indicators with Ink text.
-- Preserve visible keyboard focus. Never remove the browser outline without providing an equal or stronger tokenized replacement.
-- Do not use color as the only means of communicating a state or action.
-- Respect reduced-motion preferences if motion is introduced later; the foundation currently adds no motion effects.
+Ações têm alvo mínimo de 44 px e foco evidente. Contraste e tamanho de texto são mantidos em fundos escuros. Os efeitos são discretos e respeitam movimento reduzido. Placeholders não representam dados verificados.
