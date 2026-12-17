@@ -42,6 +42,11 @@ useSeoMeta({ title: 'Renato Oliveira — Full Stack Developer', description: com
           </div>
         </div>
       </BaseContainer>
+      <span class="header-divider" aria-hidden="true">
+        <span class="header-divider__line" />
+        <span class="header-divider__line" />
+        <span class="header-divider__line" />
+      </span>
     </header>
 
     <section id="home" class="hero" aria-labelledby="hero-title">
@@ -93,7 +98,8 @@ useSeoMeta({ title: 'Renato Oliveira — Full Stack Developer', description: com
 .home{background:var(--surface-page);color:var(--content-primary)}
 .intro-viewport{--content-primary:#211c16;--content-secondary:#4d4338;--action-primary:#4b3725;--action-primary-hover:#65482e;--action-on-primary:#fff8e8;--surface-raised:#f7efd9;--border-subtle:#b6a88d;--border-control:#79664f;--brand-stone:#786249;--ornament-ink-filter:sepia(.65) saturate(1.55) brightness(.82) contrast(1.12);color:var(--content-primary)}
 .intro-viewport{min-height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr)}
-.site-header{position:relative;z-index:2;border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--brand-stone);background:#f6eedb}
+.site-header{position:relative;z-index:2;border-top:1px solid var(--border-subtle);background:#f6eedb}
+.header-divider{position:absolute;z-index:3;top:calc(100% - 8px);right:0;left:0;display:block;height:24px;pointer-events:none}.header-divider__line{position:absolute;left:50%;display:block;height:1px;transform:translateX(-50%)}.header-divider__line:nth-child(1){top:1px;width:calc(100% - 4rem);background:rgb(139 118 86 / 38%)}.header-divider__line:nth-child(2){top:4px;width:100%;background:rgb(139 118 86 / 56%); height:1.5px}.header-divider__line:nth-child(3){top:8px;width:100%;background:rgb(139 118 86 / 98%); height:2px}
 .header-inner{min-height:78px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--space-6)}
 .header-brand,.header-utility{display:flex;align-items:center;min-width:0}
 .header-brand{gap:var(--space-4)}
@@ -120,6 +126,7 @@ h1{margin-block:var(--space-6) var(--space-2);font-family:var(--font-family-disp
 @media(max-width:1100px){.header-motto{display:none}}
 @media(max-width:900px){.header-meta{display:none}.hero-grid{grid-template-columns:1fr;gap:var(--space-6)}.investigation{max-width:600px;margin:auto}.hero-copy{max-width:700px}h1{white-space:normal}}
 @media(max-width:600px){.header-inner{grid-template-columns:1fr auto;gap:0}.site-nav{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:var(--space-2);border-top:1px solid var(--border-subtle)}.site-nav a{font-size:.95rem}.site-nav a:not(:last-child)::after{right:calc(-1 * var(--space-2) - 2px)}.header-utility{grid-column:2;grid-row:1}.hero-container{padding-block:var(--space-6)}.hero-grid{padding-block:var(--space-6);gap:var(--space-4)}h1{font-size:clamp(2.3rem,9.3vw,3.4rem);overflow-wrap:anywhere}.hero-actions{flex-direction:column;align-items:stretch}.hero-actions>*{width:100%}.investigation{aspect-ratio:1.46;max-height:380px}.hero-meta{flex-direction:column;align-items:center;text-align:center}.home-section{grid-template-columns:1fr;gap:var(--space-3);padding-block:var(--space-12)}}
+@media(max-width:600px){.header-divider{top:calc(100% - 3px)}}
 @media(max-width:900px){.hero{background-size:auto 100%;background-position:center center}.hero-grid{gap:var(--space-6)}}
 @media(max-width:600px){.hero{background-image:linear-gradient(#f7ecd5b8,#f7ecd5b8),url("/images/book-spread.png");background-size:auto 100%;background-position:left center}.hero-copy{padding-inline:var(--space-2)}.hero-meta{flex-direction:row;align-items:center;text-align:left}.investigation{width:100%;margin-block:var(--space-4)}}
 @media(prefers-reduced-motion:reduce){.hero-primary,.site-nav a{scroll-behavior:auto}}

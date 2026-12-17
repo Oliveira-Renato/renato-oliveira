@@ -40,7 +40,7 @@ withDefaults(defineProps<{
   width: max-content;
   max-width: 100%;
   color: var(--content-primary);
-  font-family: var(--font-family-mono);
+  font-family: var(--font-family-display);
   font-weight: var(--weight-medium);
   line-height: var(--line-height-label);
   text-align: center;
@@ -71,8 +71,8 @@ withDefaults(defineProps<{
   width: min(100%, 16.5rem);
   height: 6.875rem;
   padding-inline: var(--space-8);
-  font-size: .85rem;
-  font-weight: var(--weight-semibold);
+  font-size: .72rem;
+  font-weight: var(--weight-medium);
   letter-spacing: .01em;
 }
 

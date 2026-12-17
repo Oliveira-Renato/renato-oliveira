@@ -69,3 +69,7 @@ O título principal usa `public/images/name-ink-splash.png` como pontuação vis
 Em desktop, a Home apresenta quatro cantos externos e quatro cantos internos: dois na borda direita da página esquerda e dois na borda esquerda da página direita. Os cantos internos espelham a orientação dos externos e deixam uma pequena folga junto à lombada. Até 900 px, quando a composição passa a uma coluna, somente os quatro cantos externos aparecem.
 
 Os ornamentos de canto usam escala menor (`clamp(3.25rem, 5vw, 4.75rem)`; 2.75 rem no mobile) e filtro sépia mais opaco para se integrar ao papel sem disputar atenção com os títulos.
+
+### Divisor do header
+
+O divisor inferior do header usa três linhas contínuas em CSS. A primeira é mais curta e discreta; a segunda e a terceira atravessam toda a largura, com cor e espessura crescentes. O divisor é decorativo e não recebe nome acessível.
