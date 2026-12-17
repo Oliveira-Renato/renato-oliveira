@@ -17,12 +17,12 @@ withDefaults(defineProps<{
   >
     <img
       class="victorian-plaque__art"
-      :src="variant === 'hero' ? '/images/victorian-plaque-hero.png' : '/images/victorian-plaque-compact.png'"
+      :src="variant === 'hero' ? '/images/victorian-plaque-hero.png' : '/images/victorian-portfolio-frame.png'"
       alt=""
       aria-hidden="true"
       role="presentation"
-      width="2172"
-      height="724"
+      :width="variant === 'hero' ? 1672 : 2179"
+      :height="variant === 'hero' ? 941 : 722"
       decoding="async"
       :loading="variant === 'hero' ? 'eager' : 'lazy'"
     >
@@ -68,16 +68,18 @@ withDefaults(defineProps<{
 }
 
 .victorian-plaque--hero {
-  width: min(100%, 15.5rem);
-  aspect-ratio: 3 / 1;
+  width: min(100%, 16.5rem);
+  height: 6.875rem;
   padding-inline: var(--space-8);
   font-size: clamp(0.6875rem, 1vw, 0.75rem);
   letter-spacing: .04em;
 }
 
+.victorian-plaque--hero .victorian-plaque__art { top: 50%; height: auto; transform: translateY(-50%); }
+
 .victorian-plaque--hero .victorian-plaque__label { white-space: nowrap; }
 
-.victorian-plaque--hero:lang(pt-BR) { font-size: .65625rem; }
+.victorian-plaque--hero:lang(pt-BR) { font-size: .625rem; letter-spacing: 0; }
 
 .victorian-plaque--hero .victorian-plaque__label::before,
 .victorian-plaque--hero .victorian-plaque__label::after { content: '—'; margin-inline: .35em; }
@@ -85,14 +87,13 @@ withDefaults(defineProps<{
 .victorian-plaque--compact {
   min-width: min(100%, 9rem);
   min-height: 3.125rem;
-  overflow: hidden;
-  padding: var(--space-3) var(--space-6);
+  padding: var(--space-3) var(--space-8);
   font-size: clamp(0.6875rem, 1vw, 0.75rem);
   letter-spacing: var(--tracking-label);
 }
 
 .victorian-plaque--compact .victorian-plaque__art {
-  top: -60%;
-  height: 220%;
+  top: -24%;
+  height: 148%;
 }
 </style>

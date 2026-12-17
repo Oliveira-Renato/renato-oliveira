@@ -35,3 +35,5 @@ Ações têm alvo mínimo de 44 px e foco evidente. Contraste e tamanho de texto
 A Home representa o portfólio como um livro aberto. A página esquerda reúne apresentação e ações; a página direita mostra o dossiê de arquitetura de sistemas. O papel claro é uma variação contextual da identidade Victorian Deduction. O texto deve permanecer legível e selecionável sobre a textura; a arte não substitui conteúdo essencial. Em telas estreitas, a composição se empilha mantendo apresentação antes da ilustração.
 
 As molduras da abertura sobre papel recebem dourado envelhecido, em vez do latão brilhante da versão escura. A placa de função mantém o medalhão de terminal circular e o rótulo entre dois travessões.
+
+Botões e links de ação usam a moldura compacta padronizada. O selo do portfólio usa uma moldura própria com arabescos laterais, distinta das ações.

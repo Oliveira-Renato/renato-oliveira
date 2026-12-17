@@ -29,7 +29,7 @@ Escala: 4, 8, 12, 16, 24, 32, 48, 64 e 96 px. Raios: 2, 4 e 8 px. Borda padrão:
 
 ## Componentes e estados
 
-- `BaseButton`: botão nativo `primary`, `secondary` ou `text`, com `type` e `disabled`. Alvo de 44 px, foco visível e deslocamento de 1 px ao pressionar.
+- `OrnateButton`: padrão para ações em forma de botão. Com `to`, renderiza um link; sem `to`, renderiza um botão nativo. Aceita `variant` (`primary` ou `secondary`), `disabled` e `type`. Moldura decorativa, alvo de 52 px e foco visível. `BaseButton` permanece como primitivo legado e não deve ser usado em novas ações.
 - `BaseLink`: NuxtLink sublinhado, com `to` e `external`.
 - `BaseCard`: artigo com superfície elevada e borda fina.
 - `BaseContainer`: largura máxima com margens responsivas.
@@ -46,4 +46,6 @@ Nesta seção, as cores semânticas são adaptadas ao papel: texto `#211C16`, se
 
 ### Molduras sobre papel
 
-Na Home, as três molduras (cantos, placa de função e placa do portfólio) usam a mesma arte transparente com filtro de dourado envelhecido (`--ornament-ink-filter`). A placa de função preserva a proporção original de 3:1, mantendo circular o medalhão com o símbolo `>_`. Dois travessões visuais enquadram o rótulo; o texto continua em HTML e acompanha o idioma. Em superfícies escuras, os componentes preservam a aparência original em latão.
+Na Home, os cantos e a placa de função usam arte transparente com filtro de dourado envelhecido (`--ornament-ink-filter`). O selo do portfólio usa a arte própria `public/images/victorian-portfolio-frame.png`, com arabescos laterais, para não parecer um botão. A placa de função usa `public/images/victorian-plaque-hero.png` recortada do novo anexo com transparência; a imagem mantém sua proporção natural para que o medalhão com `>_` permaneça circular. Dois travessões visuais enquadram o rótulo; o texto continua em HTML e acompanha o idioma. Em superfícies escuras, os componentes preservam a aparência original em latão.
+
+As ações usam `OrnateButton` e a arte `public/images/victorian-plaque-compact.png` como moldura. A variante principal tem preenchimento dourado dentro do contorno; a secundária preserva o papel. Texto e ícones permanecem em HTML. O currículo permanece desabilitado até existir um PDF, sem perder legibilidade. Em telas estreitas, os controles ocupam a largura disponível.

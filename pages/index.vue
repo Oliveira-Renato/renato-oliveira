@@ -53,8 +53,8 @@ useSeoMeta({ title: 'Renato Oliveira — Full Stack Developer', description: com
             <p class="hero-subtitle">{{ copy.subtitle }}</p>
             <p class="hero-intro">{{ copy.intro }}</p>
             <div class="hero-actions">
-              <BaseLink class="hero-primary" to="#work">{{ copy.workCta }} <span aria-hidden="true">↗</span></BaseLink>
-              <BaseButton variant="secondary" disabled>{{ copy.cv }}</BaseButton>
+              <OrnateButton class="hero-primary" to="#work">{{ copy.workCta }} <span aria-hidden="true">↗</span></OrnateButton>
+              <OrnateButton class="hero-cv" variant="secondary" disabled>{{ copy.cv }}</OrnateButton>
             </div>
             <p class="cv-note">{{ copy.cvNote }}</p>
           </div>
@@ -106,7 +106,8 @@ useSeoMeta({ title: 'Renato Oliveira — Full Stack Developer', description: com
 .hero-meta{position:relative;z-index:1;display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:var(--space-4);color:var(--content-secondary);font-family:var(--font-family-mono);font-size:var(--type-label);letter-spacing:var(--tracking-label)}
 .hero-copy{max-width:620px;min-width:0}
 h1{margin-block:var(--space-6) var(--space-2);font-family:var(--font-family-display);font-size:clamp(3.25rem,4.1vw,4.25rem);font-weight:400;line-height:1;letter-spacing:-.035em;white-space:nowrap}.hero-subtitle{font-family:var(--font-family-display);font-style:italic;font-size:clamp(1.35rem,1.6vw,1.55rem);line-height:1.2}.hero-intro{max-width:45ch;margin-top:var(--space-4);color:var(--content-secondary);font-size:var(--type-body);line-height:var(--line-height-body)}
-.hero-actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-8)}.hero-primary{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-3);min-height:44px;padding:var(--space-3) var(--space-4);border:1px solid var(--action-primary);background:var(--action-primary);color:var(--action-on-primary);font-size:var(--type-small);font-weight:500;text-decoration:none}.hero-primary:hover{background:var(--action-primary-hover);color:var(--action-on-primary)}.cv-note{margin-top:var(--space-3);color:var(--content-secondary);font-size:var(--type-label)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-8)}
+.cv-note{margin-top:var(--space-3);color:var(--content-secondary);font-size:var(--type-label)}
 .investigation{position:relative;display:grid;place-items:center;min-width:0;width:100%;aspect-ratio:1.46}
 .investigation img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 .home-section{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,2fr);gap:var(--space-8);border-bottom:1px solid var(--border-subtle);padding-block:var(--space-16)}.section-index{color:var(--action-primary);font-size:var(--type-label);letter-spacing:var(--tracking-label);text-transform:uppercase}.home-section h2{font:400 var(--type-h2)/var(--line-height-heading) var(--font-family-display)}.home-section p:last-child{margin-top:var(--space-3);color:var(--content-secondary)}.site-footer{display:flex;justify-content:space-between;padding-block:var(--space-8);color:var(--content-secondary);font-family:var(--font-family-mono);font-size:var(--type-label)}

@@ -161,27 +161,27 @@ useSeoMeta({
           <p class="showcase-overline">03 / Buttons</p>
           <h2 id="buttons-heading" class="showcase-section__title">Clear actions.</h2>
           <p class="showcase-description">
-            Primary, secondary and text buttons share one typed component. Hover and active respond to pointer input; focus is visible with the keyboard.
+            Action buttons and action links share the ornate frame. Primary and secondary variants keep their states and keyboard focus visible.
           </p>
         </div>
 
         <div class="showcase-section__content">
-          <div class="component-samples">
+          <div class="component-samples ornate-samples">
             <div class="component-sample">
               <p class="showcase-label">Primary</p>
-              <BaseButton>Primary action</BaseButton>
+              <OrnateButton>Primary action</OrnateButton>
             </div>
             <div class="component-sample">
               <p class="showcase-label">Secondary</p>
-              <BaseButton variant="secondary">Secondary action</BaseButton>
+              <OrnateButton variant="secondary">Secondary action</OrnateButton>
             </div>
             <div class="component-sample">
-              <p class="showcase-label">Text</p>
-              <BaseButton variant="text">Text action</BaseButton>
+              <p class="showcase-label">Action link</p>
+              <OrnateButton to="#links">View links <span aria-hidden="true">↗</span></OrnateButton>
             </div>
             <div class="component-sample">
               <p class="showcase-label">Disabled</p>
-              <BaseButton disabled>Unavailable</BaseButton>
+              <OrnateButton variant="secondary" disabled>Unavailable</OrnateButton>
             </div>
           </div>
           <p class="showcase-note">Tab to a button to inspect its focus ring. Hover over enabled buttons to see their pointer state.</p>
@@ -340,7 +340,7 @@ useSeoMeta({
           </div>
           <div>
             <p class="showcase-label">Hero / PT-BR</p>
-            <VictorianPlaqueBadge label="DESENVOLVEDOR FULL STACK" variant="hero" />
+            <VictorianPlaqueBadge label="DESENVOLVEDOR FULL STACK" variant="hero" lang="pt-BR" />
           </div>
           <div>
             <p class="showcase-label">Compact / metadata</p>
@@ -806,6 +806,7 @@ useSeoMeta({
   border-block-end: 0;
   padding-block-start: var(--space-3);
 }
+.ornate-samples{padding:var(--space-6);background:#f4e8ce}.ornate-samples .showcase-label{color:#4d4338}
 .book-preview{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:var(--space-8);min-height:18rem;padding:var(--space-8);background:#efe3c5 url("/images/book-spread.png") center/100% 100%;color:#211c16}
 .book-preview__copy{display:grid;gap:var(--space-4)}.book-preview__copy span{font:500 var(--type-label) var(--font-family-mono)}.book-preview__copy strong{font:400 clamp(1.5rem,3vw,2.5rem) var(--font-family-display)}.book-preview__copy small{font:italic 1rem var(--font-family-display)}.book-preview img{width:100%;height:auto;mix-blend-mode:multiply}
 @media(max-width:600px){.book-preview{grid-template-columns:1fr;background-size:auto 100%}}
