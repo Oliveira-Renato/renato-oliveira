@@ -177,7 +177,15 @@ useSeoMeta({
             </div>
             <div class="component-sample">
               <p class="showcase-label">Action link</p>
-              <OrnateButton to="#links">View links <span aria-hidden="true">↗</span></OrnateButton>
+              <OrnateButton to="#links">View links <AppIcon name="arrow-up-right" :size="14" /></OrnateButton>
+            </div>
+            <div class="component-sample">
+              <p class="showcase-label">Parchment action</p>
+              <ParchmentButton to="#links">Explore work <AppIcon name="arrow-up-right" :size="14" /></ParchmentButton>
+            </div>
+            <div class="component-sample">
+              <p class="showcase-label">Parchment unavailable</p>
+              <ParchmentButton variant="secondary" disabled>CV PDF coming soon</ParchmentButton>
             </div>
             <div class="component-sample">
               <p class="showcase-label">Disabled</p>

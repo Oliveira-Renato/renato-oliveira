@@ -49,3 +49,13 @@ Nesta seção, as cores semânticas são adaptadas ao papel: texto `#211C16`, se
 Na Home, os cantos e a placa de função usam arte transparente com filtro de dourado envelhecido (`--ornament-ink-filter`). O selo do portfólio usa a arte própria `public/images/victorian-portfolio-frame.png`, com arabescos laterais, para não parecer um botão. A placa de função usa `public/images/victorian-plaque-hero.png` recortada do novo anexo com transparência; a imagem mantém sua proporção natural para que o medalhão com `>_` permaneça circular. Dois travessões visuais enquadram o rótulo; o texto continua em HTML e acompanha o idioma. Em superfícies escuras, os componentes preservam a aparência original em latão.
 
 As ações usam `OrnateButton` e a arte `public/images/victorian-plaque-compact.png` como moldura. A variante principal tem preenchimento dourado dentro do contorno; a secundária preserva o papel. Texto e ícones permanecem em HTML. O currículo permanece desabilitado até existir um PDF, sem perder legibilidade. Em telas estreitas, os controles ocupam a largura disponível.
+
+### Ícones e ajustes das placas
+
+`AppIcon` é o ponto único para ícones de interface. O conjunto começa com `arrow-up-right`, desenhado localmente como SVG de traço técnico fino (1,65 px), terminais retos e tamanho explícito. Ícones decorativos recebem `aria-hidden`; o texto da ação fornece o nome acessível. Novos ícones devem ser adicionados ao componente com a mesma geometria e espessura, sem caracteres Unicode soltos em botões. A biblioteca Iconify foi avaliada, mas um único ícone não justifica dependência e requisições extras.
+
+A placa de função usa rótulo semibold, sem preenchimento adicional, centralizado com folga dentro da borda. O selo `PORTFOLIO — 2026` é menor que os botões e não sugere interação. O hover do botão primário altera apenas a cor interna, com transição de 180 ms; a moldura e o texto permanecem estáveis.
+
+### Variante de botão em pergaminho
+
+`ParchmentButton` é uma segunda apresentação de ação, em avaliação no link “Explore selected work”. Usa `public/images/parchment-button-frame.png`, derivada da referência enviada, com preenchimento de papel e borda dourada. Aceita `to`, `disabled` e `type`, preserva texto em HTML, foco de teclado e hover discreto. `ParchmentButton` também tem variante secundária para o currículo indisponível; `OrnateButton` continua disponível para outras ações.

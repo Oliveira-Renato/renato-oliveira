@@ -53,8 +53,8 @@ useSeoMeta({ title: 'Renato Oliveira — Full Stack Developer', description: com
             <p class="hero-subtitle">{{ copy.subtitle }}</p>
             <p class="hero-intro">{{ copy.intro }}</p>
             <div class="hero-actions">
-              <OrnateButton class="hero-primary" to="#work">{{ copy.workCta }} <span aria-hidden="true">↗</span></OrnateButton>
-              <OrnateButton class="hero-cv" variant="secondary" disabled>{{ copy.cv }}</OrnateButton>
+              <ParchmentButton class="hero-primary" to="#work">{{ copy.workCta }} <AppIcon name="arrow-up-right" :size="14" /></ParchmentButton>
+              <ParchmentButton class="hero-cv" variant="secondary" disabled>{{ copy.cv }}</ParchmentButton>
             </div>
             <p class="cv-note">{{ copy.cvNote }}</p>
           </div>

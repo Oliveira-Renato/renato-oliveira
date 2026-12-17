@@ -71,8 +71,9 @@ withDefaults(defineProps<{
   width: min(100%, 16.5rem);
   height: 6.875rem;
   padding-inline: var(--space-8);
-  font-size: clamp(0.6875rem, 1vw, 0.75rem);
-  letter-spacing: .04em;
+  font-size: .85rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: .01em;
 }
 
 .victorian-plaque--hero .victorian-plaque__art { top: 50%; height: auto; transform: translateY(-50%); }
@@ -82,13 +83,13 @@ withDefaults(defineProps<{
 .victorian-plaque--hero:lang(pt-BR) { font-size: .625rem; letter-spacing: 0; }
 
 .victorian-plaque--hero .victorian-plaque__label::before,
-.victorian-plaque--hero .victorian-plaque__label::after { content: '—'; margin-inline: .35em; }
+.victorian-plaque--hero .victorian-plaque__label::after { content: '—'; margin-inline: .25em; }
 
 .victorian-plaque--compact {
-  min-width: min(100%, 9rem);
-  min-height: 3.125rem;
-  padding: var(--space-3) var(--space-8);
-  font-size: clamp(0.6875rem, 1vw, 0.75rem);
+  min-width: 0;
+  min-height: 2.625rem;
+  padding: var(--space-2) var(--space-6);
+  font-size: .6875rem;
   letter-spacing: var(--tracking-label);
 }
 
