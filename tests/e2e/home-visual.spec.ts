@@ -28,8 +28,15 @@ for (const viewport of viewports) {
     const dossier = page.locator('.investigation img')
     await expect.poll(() => dossier.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true)
     await expect(page.locator('.hero')).toHaveCSS('background-image', /book-spread\.png/)
-    const corners = page.locator('.hero .victorian-corner')
+    const corners = page.locator('.hero .victorian-corner:not([class*="inner"])')
+    const innerCorners = page.locator('.hero .victorian-corner[class*="inner"]')
     await expect(corners).toHaveCount(4)
+    await expect(innerCorners).toHaveCount(4)
+    if (viewport.width >= 901) {
+      for (const corner of await innerCorners.all()) await expect(corner).toBeVisible()
+    } else {
+      for (const corner of await innerCorners.all()) await expect(corner).toBeHidden()
+    }
     await expect.poll(() => corners.first().evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true)
     for (const corner of await corners.all()) {
       await expect(corner).toHaveAttribute('aria-hidden', 'true')
@@ -103,11 +110,20 @@ for (const viewport of viewports) {
       expect(box).not.toBeNull()
       expect(box!.x).toBeGreaterThanOrEqual(0)
       expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width + 1)
+      expect(box!.width).toBeLessThanOrEqual(viewport.width <= 600 ? 44 : 76)
     }
     expect(Math.abs(topLeft!.y - topRight!.y)).toBeLessThan(1)
     expect(Math.abs(bottomLeft!.y - bottomRight!.y)).toBeLessThan(1)
     expect(Math.abs(topLeft!.x - (viewport.width - topRight!.x - topRight!.width))).toBeLessThan(1)
     expect(Math.abs(bottomLeft!.x - (viewport.width - bottomRight!.x - bottomRight!.width))).toBeLessThan(1)
+    if (viewport.width >= 901) {
+      const innerBoxes = await Promise.all((await innerCorners.all()).map(corner => corner.boundingBox()))
+      const [topPageLeft, topPageRight, bottomPageLeft, bottomPageRight] = innerBoxes
+      expect(topPageLeft!.x + topPageLeft!.width).toBeLessThan(viewport.width / 2)
+      expect(topPageRight!.x).toBeGreaterThan(viewport.width / 2)
+      expect(Math.abs(topPageLeft!.y - topPageRight!.y)).toBeLessThan(1)
+      expect(Math.abs(bottomPageLeft!.y - bottomPageRight!.y)).toBeLessThan(1)
+    }
 
     const geometry = await page.evaluate(() => {
       const hero = document.querySelector('.hero')!.getBoundingClientRect()

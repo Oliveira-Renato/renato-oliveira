@@ -63,3 +63,9 @@ A placa de função usa rótulo semibold, sem preenchimento adicional, centraliz
 ### Marca junto ao nome
 
 O título principal usa `public/images/name-ink-splash.png` como pontuação visual no lugar do ponto final. A imagem decorativa tem fundo transparente, escala relativa ao tamanho da fonte e não altera o nome acessível “Renato Oliveira.” do H1.
+
+### Cantos junto à lombada
+
+Em desktop, a Home apresenta quatro cantos externos e quatro cantos internos: dois na borda direita da página esquerda e dois na borda esquerda da página direita. Os cantos internos espelham a orientação dos externos e deixam uma pequena folga junto à lombada. Até 900 px, quando a composição passa a uma coluna, somente os quatro cantos externos aparecem.
+
+Os ornamentos de canto usam escala menor (`clamp(3.25rem, 5vw, 4.75rem)`; 2.75 rem no mobile) e filtro sépia mais opaco para se integrar ao papel sem disputar atenção com os títulos.

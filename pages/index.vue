@@ -72,6 +72,10 @@ useSeoMeta({ title: 'Renato Oliveira — Full Stack Developer', description: com
       <VictorianCornerOrnament position="top-right" />
       <VictorianCornerOrnament position="bottom-left" />
       <VictorianCornerOrnament position="bottom-right" />
+      <VictorianCornerOrnament position="top-inner-left" />
+      <VictorianCornerOrnament position="top-inner-right" />
+      <VictorianCornerOrnament position="bottom-inner-left" />
+      <VictorianCornerOrnament position="bottom-inner-right" />
     </section>
     </div>
 
