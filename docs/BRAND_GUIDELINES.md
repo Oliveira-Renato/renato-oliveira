@@ -29,3 +29,7 @@ Libre Baskerville define títulos e itálicos editoriais. Geist Sans sustenta co
 ## Acessibilidade
 
 Ações têm alvo mínimo de 44 px e foco evidente. Contraste e tamanho de texto são mantidos em fundos escuros. Os efeitos são discretos e respeitam movimento reduzido. Placeholders não representam dados verificados.
+
+## Abertura em livro
+
+A Home representa o portfólio como um livro aberto. A página esquerda reúne apresentação e ações; a página direita mostra o dossiê de arquitetura de sistemas. O papel claro é uma variação contextual da identidade Victorian Deduction. O texto deve permanecer legível e selecionável sobre a textura; a arte não substitui conteúdo essencial. Em telas estreitas, a composição se empilha mantendo apresentação antes da ilustração.

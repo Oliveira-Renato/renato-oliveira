@@ -52,6 +52,7 @@ useSeoMeta({
         <a href="#forms">06 / Forms</a>
         <a href="#layout">07 / Layout</a>
         <a href="#plaques">08 / Plaques</a>
+        <a href="#book-home">09 / Book home</a>
       </nav>
 
       <section id="brand" class="showcase-section" aria-labelledby="brand-heading">
@@ -97,6 +98,21 @@ useSeoMeta({
           <p class="showcase-note">
             Status color is paired with a label. Dark brass is reserved for accents, not essential small text.
           </p>
+        </div>
+      </section>
+
+      <section id="book-home" class="showcase-section" aria-labelledby="book-home-heading">
+        <div class="showcase-section__heading">
+          <p class="showcase-overline">09 / Home composition</p>
+          <h2 id="book-home-heading" class="showcase-section__title">The open book.</h2>
+          <p class="showcase-description">Warm paper carries the introduction on the left; the architecture dossier occupies the right page. Content remains HTML and the illustration is decorative.</p>
+        </div>
+        <div class="showcase-section__content">
+          <div class="book-preview" aria-label="Open book home composition preview">
+            <div class="book-preview__copy"><span>FULL STACK DEVELOPER</span><strong>Renato Oliveira.</strong><small>Thoughtful software, built from end to end.</small></div>
+            <img src="/images/system-dossier.png" alt="" loading="lazy" width="1493" height="1024">
+          </div>
+          <p class="showcase-note">Home colors: ink #211C16, supporting text #4D4338, action #4B3725, paper #F7EFD9. The layout stacks on narrow screens.</p>
         </div>
       </section>
 
@@ -790,4 +806,7 @@ useSeoMeta({
   border-block-end: 0;
   padding-block-start: var(--space-3);
 }
+.book-preview{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:var(--space-8);min-height:18rem;padding:var(--space-8);background:#efe3c5 url("/images/book-spread.png") center/100% 100%;color:#211c16}
+.book-preview__copy{display:grid;gap:var(--space-4)}.book-preview__copy span{font:500 var(--type-label) var(--font-family-mono)}.book-preview__copy strong{font:400 clamp(1.5rem,3vw,2.5rem) var(--font-family-display)}.book-preview__copy small{font:italic 1rem var(--font-family-display)}.book-preview img{width:100%;height:auto;mix-blend-mode:multiply}
+@media(max-width:600px){.book-preview{grid-template-columns:1fr;background-size:auto 100%}}
 </style>

@@ -12,3 +12,5 @@ Portfólio em Nuxt 3, Vue 3, TypeScript e Tailwind CSS 4.
 npm install
 npm run dev
 ```
+
+A Home usa um livro aberto como composição visual. A referência está em `docs/refs/home-novo.jpeg` e as artes utilizadas estão em `public/images/book-spread.png` e `public/images/system-dossier.png`.

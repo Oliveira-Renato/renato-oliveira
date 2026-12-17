@@ -37,3 +37,9 @@ Escala: 4, 8, 12, 16, 24, 32, 48, 64 e 96 px. Raios: 2, 4 e 8 px. Borda padrão:
 - Formulários usam `.form-label` e `.form-control`, rótulos associados e foco visível.
 
 Hover altera o latão de modo discreto. `:focus-visible` usa contorno de 2 px com offset de 4 px. Disabled mantém semântica nativa. A Home preserva placeholders até verificação de dados.
+
+## Home: livro aberto
+
+A abertura da Home usa uma composição de duas páginas. `public/images/book-spread.png` preenche a seção como papel antigo com lombada central; `public/images/system-dossier.png` ocupa a página direita. Texto, navegação e ações permanecem em HTML na página esquerda. No tablet, o conteúdo passa a uma coluna; no celular, uma camada clara sobre o papel preserva a leitura. O dossiê é decorativo (`alt=""` e `aria-hidden` no contêiner).
+
+Nesta seção, as cores semânticas são adaptadas ao papel: texto `#211C16`, secundário `#4D4338`, ação `#4B3725` e superfície `#F7EFD9`. O restante do site mantém a paleta escura. Use a arte somente na Home; mantenha os controles com áreas de toque de pelo menos 44 px e foco visível. Referência de composição: `docs/refs/home-novo.jpeg`.
