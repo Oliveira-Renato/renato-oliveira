@@ -57,6 +57,7 @@ withDefaults(defineProps<{
   object-fit: fill;
   pointer-events: none;
   user-select: none;
+  filter: var(--ornament-ink-filter, none);
 }
 
 .victorian-plaque__label {
@@ -67,12 +68,19 @@ withDefaults(defineProps<{
 }
 
 .victorian-plaque--hero {
-  min-width: min(100%, 13rem);
-  min-height: 6.5rem;
-  padding: var(--space-8) var(--space-8) var(--space-8);
-  font-size: clamp(0.75rem, 1.2vw, 0.875rem);
-  letter-spacing: var(--tracking-label);
+  width: min(100%, 15.5rem);
+  aspect-ratio: 3 / 1;
+  padding-inline: var(--space-8);
+  font-size: clamp(0.6875rem, 1vw, 0.75rem);
+  letter-spacing: .04em;
 }
+
+.victorian-plaque--hero .victorian-plaque__label { white-space: nowrap; }
+
+.victorian-plaque--hero:lang(pt-BR) { font-size: .65625rem; }
+
+.victorian-plaque--hero .victorian-plaque__label::before,
+.victorian-plaque--hero .victorian-plaque__label::after { content: '—'; margin-inline: .35em; }
 
 .victorian-plaque--compact {
   min-width: min(100%, 9rem);

@@ -27,6 +27,7 @@ defineProps<{
   object-fit: contain;
   pointer-events: none;
   user-select: none;
+  filter: var(--ornament-ink-filter, none);
 }
 
 .victorian-corner--top-left { top: var(--space-3); left: var(--space-3); }

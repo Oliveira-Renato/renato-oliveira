@@ -43,3 +43,7 @@ Hover altera o latão de modo discreto. `:focus-visible` usa contorno de 2 px co
 A abertura da Home usa uma composição de duas páginas. `public/images/book-spread.png` preenche a seção como papel antigo com lombada central; `public/images/system-dossier.png` ocupa a página direita. Texto, navegação e ações permanecem em HTML na página esquerda. No tablet, o conteúdo passa a uma coluna; no celular, uma camada clara sobre o papel preserva a leitura. O dossiê é decorativo (`alt=""` e `aria-hidden` no contêiner).
 
 Nesta seção, as cores semânticas são adaptadas ao papel: texto `#211C16`, secundário `#4D4338`, ação `#4B3725` e superfície `#F7EFD9`. O restante do site mantém a paleta escura. Use a arte somente na Home; mantenha os controles com áreas de toque de pelo menos 44 px e foco visível. Referência de composição: `docs/refs/home-novo.jpeg`.
+
+### Molduras sobre papel
+
+Na Home, as três molduras (cantos, placa de função e placa do portfólio) usam a mesma arte transparente com filtro de dourado envelhecido (`--ornament-ink-filter`). A placa de função preserva a proporção original de 3:1, mantendo circular o medalhão com o símbolo `>_`. Dois travessões visuais enquadram o rótulo; o texto continua em HTML e acompanha o idioma. Em superfícies escuras, os componentes preservam a aparência original em latão.

@@ -87,7 +87,7 @@ useSeoMeta({ title: 'Renato Oliveira — Full Stack Developer', description: com
 
 <style scoped>
 .home{background:var(--surface-page);color:var(--content-primary)}
-.intro-viewport{--content-primary:#211c16;--content-secondary:#4d4338;--action-primary:#4b3725;--action-primary-hover:#65482e;--action-on-primary:#fff8e8;--surface-raised:#f7efd9;--border-subtle:#b6a88d;--border-control:#79664f;--brand-stone:#786249;color:var(--content-primary)}
+.intro-viewport{--content-primary:#211c16;--content-secondary:#4d4338;--action-primary:#4b3725;--action-primary-hover:#65482e;--action-on-primary:#fff8e8;--surface-raised:#f7efd9;--border-subtle:#b6a88d;--border-control:#79664f;--brand-stone:#786249;--ornament-ink-filter:sepia(.65) saturate(1.55) brightness(.82) contrast(1.12);color:var(--content-primary)}
 .intro-viewport{min-height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr)}
 .site-header{position:relative;z-index:2;border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--brand-stone);background:#f6eedb}
 .header-inner{min-height:78px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--space-6)}
