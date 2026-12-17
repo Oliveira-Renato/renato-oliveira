@@ -52,6 +52,10 @@ for (const viewport of viewports) {
       await hero.screenshot({ path: 'test-results/visual-review-01/home-mobile-hero.png' })
     }
     const heading = page.getByRole('heading', { name: 'Renato Oliveira.' })
+    const nameMark = heading.locator('img.hero-name-mark')
+    await expect(nameMark).toHaveAttribute('src', '/images/name-ink-splash.png')
+    await expect(nameMark).toHaveAttribute('alt', '')
+    await expect.poll(() => nameMark.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true)
     const cta = page.getByRole('link', { name: /Explore selected work/ })
     await expect(heading).toBeVisible()
     await expect(cta).toBeVisible()

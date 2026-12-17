@@ -59,3 +59,7 @@ A placa de função usa rótulo semibold, sem preenchimento adicional, centraliz
 ### Variante de botão em pergaminho
 
 `ParchmentButton` é uma segunda apresentação de ação, em avaliação no link “Explore selected work”. Usa `public/images/parchment-button-frame.png`, derivada da referência enviada, com preenchimento de papel e borda dourada. Aceita `to`, `disabled` e `type`, preserva texto em HTML, foco de teclado e hover discreto. `ParchmentButton` também tem variante secundária para o currículo indisponível; `OrnateButton` continua disponível para outras ações.
+
+### Marca junto ao nome
+
+O título principal usa `public/images/name-ink-splash.png` como pontuação visual no lugar do ponto final. A imagem decorativa tem fundo transparente, escala relativa ao tamanho da fonte e não altera o nome acessível “Renato Oliveira.” do H1.

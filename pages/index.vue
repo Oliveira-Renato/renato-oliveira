@@ -49,7 +49,7 @@ useSeoMeta({ title: 'Renato Oliveira — Full Stack Developer', description: com
         <div class="hero-grid">
           <div class="hero-copy">
             <VictorianPlaqueBadge :label="copy.role" variant="hero" />
-            <h1 id="hero-title">Renato Oliveira<span>.</span></h1>
+            <h1 id="hero-title" aria-label="Renato Oliveira.">Renato Oliveira<img class="hero-name-mark" src="/images/name-ink-splash.png" alt="" aria-hidden="true" width="1254" height="1254" decoding="async"></h1>
             <p class="hero-subtitle">{{ copy.subtitle }}</p>
             <p class="hero-intro">{{ copy.intro }}</p>
             <div class="hero-actions">
@@ -94,7 +94,7 @@ useSeoMeta({ title: 'Renato Oliveira — Full Stack Developer', description: com
 .header-brand,.header-utility{display:flex;align-items:center;min-width:0}
 .header-brand{gap:var(--space-4)}
 .header-utility{justify-self:end;gap:var(--space-6)}
-.monogram{font:400 2.25rem/1 var(--font-family-display);color:var(--action-primary);text-decoration:none;white-space:nowrap}.monogram span,h1 span{color:var(--action-primary)}
+.monogram{font:400 2.25rem/1 var(--font-family-display);color:var(--action-primary);text-decoration:none;white-space:nowrap}.monogram span{color:var(--action-primary)}
 .header-meta,.header-motto,.language-switch,.section-index,.cv-note,.folio,.seal{font-family:var(--font-family-mono)}
 .header-meta{font-size:var(--type-label);line-height:1.3;color:var(--content-secondary);border-left:1px solid var(--border-subtle);padding-left:var(--space-3)}
 .site-nav{display:flex;align-items:center;gap:var(--space-6)}.site-nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;color:var(--content-primary);font-family:var(--font-family-display);font-size:1.05rem;text-decoration:none;white-space:nowrap}.site-nav a:not(:last-child)::after{content:"·";position:absolute;right:calc(-1 * var(--space-3) - 2px);color:var(--brand-stone);pointer-events:none}.site-nav a[aria-current],.site-nav a:hover{color:var(--content-primary)}.site-nav a[aria-current]::before,.site-nav a:hover::before{content:"";position:absolute;right:0;bottom:2px;left:0;height:1px;background:var(--action-primary)}
@@ -106,6 +106,7 @@ useSeoMeta({ title: 'Renato Oliveira — Full Stack Developer', description: com
 .hero-meta{position:relative;z-index:1;display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:var(--space-4);color:var(--content-secondary);font-family:var(--font-family-mono);font-size:var(--type-label);letter-spacing:var(--tracking-label)}
 .hero-copy{max-width:620px;min-width:0}
 h1{margin-block:var(--space-6) var(--space-2);font-family:var(--font-family-display);font-size:clamp(3.25rem,4.1vw,4.25rem);font-weight:400;line-height:1;letter-spacing:-.035em;white-space:nowrap}.hero-subtitle{font-family:var(--font-family-display);font-style:italic;font-size:clamp(1.35rem,1.6vw,1.55rem);line-height:1.2}.hero-intro{max-width:45ch;margin-top:var(--space-4);color:var(--content-secondary);font-size:var(--type-body);line-height:var(--line-height-body)}
+.hero-name-mark{display:inline-block;width:.45em;height:.45em;margin-left: 0;vertical-align:-.15em;object-fit:contain;pointer-events:none;user-select:none}
 .hero-actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-8)}
 .cv-note{margin-top:var(--space-3);color:var(--content-secondary);font-size:var(--type-label)}
 .investigation{position:relative;display:grid;place-items:center;min-width:0;width:100%;aspect-ratio:1.46}
